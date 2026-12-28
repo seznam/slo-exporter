@@ -41,7 +41,7 @@ modules:
 
 
   eventKeyGenerator:
-    filedSeparator: ":"
+    fieldSeparator: ":"
     overrideExistingEventKey: false
     metadataKeys:
       - httpMethod

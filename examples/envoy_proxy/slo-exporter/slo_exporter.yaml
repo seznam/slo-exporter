@@ -16,7 +16,7 @@ modules:
       action: drop
 
   eventKeyGenerator:
-    filedSeparator: ":"
+    fieldSeparator: ":"
     metadataKeys:
       - requestMethod
       - path

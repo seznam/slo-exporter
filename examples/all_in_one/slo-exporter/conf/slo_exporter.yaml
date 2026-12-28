@@ -23,7 +23,7 @@ modules:
         action: drop
 
   eventKeyGenerator:
-    filedSeparator: ":"
+    fieldSeparator: ":"
     metadataKeys:
       - httpMethod
       - httpPath

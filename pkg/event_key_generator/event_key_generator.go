@@ -18,7 +18,8 @@ var processedEventsTotal = prometheus.NewCounterVec(prometheus.CounterOpts{
 }, []string{"operation"})
 
 type eventKeyGeneratorConfig struct {
-	FiledSeparator           string
+	FieldSeparator           string
+	LegacyFieldSeparator     string `mapstructure:"filedSeparator"`
 	OverrideExistingEventKey bool
 	MetadataKeys             []string
 }
@@ -63,12 +64,15 @@ func NewFromViper(viperConfig *viper.Viper, logger logrus.FieldLogger) (*EventKe
 	if err := viperConfig.UnmarshalExact(&config); err != nil {
 		return nil, fmt.Errorf("failed to load configuration: %w", err)
 	}
+	if !viperConfig.IsSet("FieldSeparator") {
+		config.FieldSeparator = config.LegacyFieldSeparator
+	}
 	return NewFromConfig(config, logger)
 }
 
 func NewFromConfig(config eventKeyGeneratorConfig, logger logrus.FieldLogger) (*EventKeyGenerator, error) {
 	filter := EventKeyGenerator{
-		separator:           config.FiledSeparator,
+		separator:           config.FieldSeparator,
 		overrideExistingKey: config.OverrideExistingEventKey,
 		metadataKeys:        config.MetadataKeys,
 		outputChannel:       make(chan *event.Raw),
