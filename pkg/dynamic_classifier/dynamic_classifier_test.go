@@ -1,6 +1,7 @@
 package dynamic_classifier
 
 import (
+	"os"
 	"path/filepath"
 	"reflect"
 	"regexp"
@@ -8,7 +9,9 @@ import (
 
 	"github.com/seznam/slo-exporter/pkg/event"
 	"github.com/sirupsen/logrus"
+	"github.com/sirupsen/logrus/hooks/test"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func newClassifier(t *testing.T, config classifierConfig) *DynamicClassifier {
@@ -217,5 +220,38 @@ func Test_DynamicClassifier_Classify_metadataKeyToLabel(t *testing.T) {
 	}
 	for input, output := range testCases {
 		assert.Equal(t, output, metadataKeyToLabel(input))
+	}
+}
+
+func TestDuplicateCSVKeysWarnWithoutChangingPrecedence(t *testing.T) {
+	dir := t.TempDir()
+	first, second := filepath.Join(dir, "first.csv"), filepath.Join(dir, "second.csv")
+	require.NoError(t, os.WriteFile(first, []byte("domain,app,first,/users\n"), 0600))
+	require.NoError(t, os.WriteFile(second, []byte("domain,app,other,/posts\ndomain,app,second,/users\n"), 0600))
+	for _, tc := range []struct {
+		name, want string
+	}{
+		{"exact", "second"},
+		{"regexp", "first"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			logger, hook := test.NewNullLogger()
+			logger.SetLevel(logrus.WarnLevel)
+			classifier, err := New(classifierConfig{}, logger)
+			require.NoError(t, err)
+			m := classifier.exactMatches
+			if tc.name == "regexp" {
+				m = classifier.regexpMatches
+			}
+			require.NoError(t, classifier.loadMatchesFromMultipleCSV(m, []string{first, second}))
+			require.Len(t, hook.AllEntries(), 1)
+			require.Equal(t, logrus.WarnLevel, hook.LastEntry().Level)
+			require.Equal(t, "/users", hook.LastEntry().Data["key"])
+			require.Equal(t, second, hook.LastEntry().Data["file"])
+			require.Equal(t, first, hook.LastEntry().Data["previous_file"])
+			got, err := m.get("/users")
+			require.NoError(t, err)
+			require.Equal(t, tc.want, got.Class)
+		})
 	}
 }
