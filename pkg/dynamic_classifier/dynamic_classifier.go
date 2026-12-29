@@ -188,15 +188,16 @@ func (dc *DynamicClassifier) LoadRegexpMatchesFromMultipleCSV(paths []string) er
 
 func (dc *DynamicClassifier) loadMatchesFromMultipleCSV(matcher matcher, paths []string) error {
 	var errs error
+	seen := make(map[string]string)
 	for _, p := range paths {
-		if err := dc.loadMatchesFromCSV(matcher, p); err != nil {
+		if err := dc.loadMatchesFromCSV(matcher, p, seen); err != nil {
 			errs = multierror.Append(errs, err)
 		}
 	}
 	return errs
 }
 
-func (dc *DynamicClassifier) loadMatchesFromCSV(matcher matcher, path string) error {
+func (dc *DynamicClassifier) loadMatchesFromCSV(matcher matcher, path string, seen map[string]string) error {
 	file, err := os.Open(path)
 	if err != nil {
 		return err
@@ -239,7 +240,17 @@ func (dc *DynamicClassifier) loadMatchesFromCSV(matcher matcher, path string) er
 		err = matcher.set(sloEndpoint, classification)
 		if err != nil {
 			dc.logger.Errorf("failed to load match: %+v", err)
+			continue
 		}
+		if previous, ok := seen[sloEndpoint]; ok {
+			dc.logger.WithFields(logrus.Fields{
+				"key":           sloEndpoint,
+				"file":          path,
+				"previous_file": previous,
+				"matcher":       matcher.getType(),
+			}).Warn("duplicate classification key in CSV")
+		}
+		seen[sloEndpoint] = path
 	}
 
 	return nil

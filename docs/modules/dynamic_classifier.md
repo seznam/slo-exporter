@@ -54,6 +54,11 @@ test-domain,test-app,test-class,"/api/test/.*"
 test-domain,test-app,test-class-all,"/api/.*"
 ```
 
+##### Duplicate keys
+The classifier logs a warning when a key is repeated within one CSV file or across files in the same list.
+For exact matches the last entry wins. For regular expressions the first match wins.
+The two lists are checked independently.
+
 ##### CSV comments
 CSV configuration files support single line comments. Comment has to start with the `#` character with no leading whitespaces.
 Example:
