@@ -97,7 +97,7 @@ Mapping to resulting event(s):
 For every metric in the result:
 * If no previous sample for given metric is found, no event is generated and sample is just stored to local cache (please note that cache is not persisted upon restarts and is local to every individual instance of slo-exporter).
 * Staleness applies same as with Prometheus. Last samples are dropped after the configured time, do not set the interval
-  longer than staleness otherwise you will be loosing data.
+  longer than staleness otherwise you will be losing data.
 * If previous sample of given metric is found, difference between new sample and previous sample is computed, and a single new event is generated with the following mapping:
 ```
 event.Metadata["unixTimestamp"] - sample timestamp

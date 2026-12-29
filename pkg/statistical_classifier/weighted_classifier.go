@@ -156,7 +156,7 @@ func (s *weightedClassifier) reweight() error {
 	return nil
 }
 
-// guessClass returns classification for event. Its based on wights calculated over history window or the default ones configured.
+// guessClass returns classification for event. It's based on weights calculated over history window or the default ones configured.
 // If there is no weights yet, error is returned.
 func (s *weightedClassifier) guessClass() (*event.SloClassification, error) {
 	s.lock.RLock()

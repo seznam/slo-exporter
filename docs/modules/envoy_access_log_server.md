@@ -6,7 +6,7 @@
 | Module type    | `producer`             |
 | Output event   | `raw`                  |
 
-This module allows you to generate events based on access logs sent form remote [Envoy proxy](https://www.envoyproxy.io/) over a gRPC interface.
+This module allows you to generate events based on access logs sent from remote [Envoy proxy](https://www.envoyproxy.io/) over a gRPC interface.
 
 ### Envoy support and configuration
 At this moment, V3 of envoy's xDS API is supported. [See the upstream documentation for details](https://www.envoyproxy.io/docs/envoy/latest/api/api_supported_versions) on API versions.

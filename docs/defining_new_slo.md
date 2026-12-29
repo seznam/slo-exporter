@@ -7,7 +7,7 @@
 >   - **Service Level Agreement(SLA)**: Agreement between service provider and user about what happens if the SLO is not matched.
 >   - **Error budget(EB)**: Acceptable amount of errors over a specified time window based on the SLO.
 
-Each service having any consumers should have defines SLO.
+Each service having any consumers should have a defined SLO.
 For example if your team manages set of microservices,
 most probably you would set and measure SLO for any interaction outside your team components(other team components, end users).
 Keep in mind that service cannot have higher SLO than lowest of services it depends on.
@@ -27,7 +27,7 @@ There are 2 main approaches to measure the SLI
 This SLI would be based on some time interval and percentage of the time the service meets the criteria.
 Most common use-case would be an uptime computed as percentage of the time the service is operational(it might be tricky to tell what functional means).
 
-More advanced techniques of uptime SLO computation such as per-user or multi-time-window are described [this](https://www.usenix.org/conference/nsdi20/presentation/hauer) talk from Google SREs.
+More advanced techniques of uptime SLO computation such as per-user or multi-time-window are described in [this](https://www.usenix.org/conference/nsdi20/presentation/hauer) talk from Google SREs.
 
 ##### Advantages
 - Easy to calculate
@@ -39,7 +39,7 @@ More advanced techniques of uptime SLO computation such as per-user or multi-tim
 This SLI would be computed per event of the observed phenomenon.
 Most common use-case would be observing each HTTP request result or result of some async job triggered by the user.
 
-> Event based approach if the main intended usage for slo-exporter
+> Event based approach is the main intended usage for slo-exporter
 
 ##### Advantages
 - Actually reflects impact of the outage on users (if an outage happens but no one uses the service no one cares)
@@ -100,7 +100,7 @@ Ratio of events affected by the outdated events.
 
 # 2. Defining SLO
 Definition of the SLO should be done by the product owner of the service since he knows what is the desired quality.
-In case you have no idea where to start we advise recommend using historical data to determine the current best effort SLO
+In case you have no idea where to start we recommend using historical data to determine the current best effort SLO
 and iterate on that to make it better.
 
 Regardless of how you determine the initial SLO, it is crucial that its breach is actionable - in other words,
@@ -160,7 +160,7 @@ It also does not support HA setup, so it's not advised to use this and avoid it 
 Slo-exporter documentation can be found [here](https://github.com/seznam/slo-exporter/blob/master/docs/modules/prometheus_ingester.md) and complete example with whole configuration and kubernetes manifests
 [here](https://github.com/seznam/slo-exporter/tree/master/examples/prometheus).
 
-> Warning: in this setup, it is important to not duplicate observed events - for example by running slo-exporter in more instances. In is adviced to run slo-exporter with prometheus ingester module as a single global replica or to shard the queries so that each slo-exporter instance handles different subset of events. Once you decide what is going to be your deployment model, create alerts to cover this.
+> Warning: in this setup, it is important to not duplicate observed events - for example by running slo-exporter in more instances. It is advised to run slo-exporter with prometheus ingester module as a single global replica or to shard the queries so that each slo-exporter instance handles different subset of events. Once you decide what is going to be your deployment model, create alerts to cover this.
 
 #### From Envoy access logs
 If your service is accessed by users via Envoy proxy, you can configure it to send the access logs using gRPC to the slo-exporter.

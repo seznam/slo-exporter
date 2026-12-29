@@ -58,7 +58,7 @@ func getMatchingSubset(thresholds []BurnRateThreshold, className, sloType string
 func (t BurnRateThreshold) IsValid() []error {
 	errs := []error{}
 	if t.Value <= 0 {
-		errs = append(errs, fmt.Errorf("burn-rate treshold must be greater than 0"))
+		errs = append(errs, fmt.Errorf("burn-rate threshold must be greater than 0"))
 	}
 	if err := t.Condition.IsValid(); err != nil {
 		errs = append(errs, err)

@@ -27,7 +27,7 @@ groups:
         severity: warning
       annotations:
         title: Slo-exporter falling behind in processing of the tailed file.
-        description: SLO exporter does not keep up with the amount of new logs, there is more than 1MB of unproccessed data for more than 10m.
+        description: SLO exporter does not keep up with the amount of new logs, there is more than 1MB of unprocessed data for more than 10m.
 
     - alert: SloExporterFallingBehindLong
       expr: (slo_exporter_tailer_file_size_bytes - slo_exporter_tailer_file_offset_bytes) > 1024^2
@@ -36,7 +36,7 @@ groups:
         severity: critical
       annotations:
         title: Long-term falling behind in processing of the tailed file.
-        description: SLO exporter does not keep up with the amount of new logs, there is more than 1MB of unproccessed data for more than 2h.
+        description: SLO exporter does not keep up with the amount of new logs, there is more than 1MB of unprocessed data for more than 2h.
 
     - alert: SloExporterMalformedLines
       expr: increase(slo_exporter_tailer_malformed_lines_total[10m]) > 100
@@ -83,5 +83,5 @@ groups:
       labels:
         severity: warning
       annotations:
-        title: Unclassified endpoints occured.
+        title: Unclassified endpoints occurred.
         description: SLO exporter is unable to classify some events.

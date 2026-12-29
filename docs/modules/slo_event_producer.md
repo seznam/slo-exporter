@@ -8,7 +8,7 @@
 | Output event   | `SLO`               |
 
 The SLO is being calculated based on a ratio of successful and failed events.
-The input events has some metadata, but we need to decide if it was a success of failure.
+The input events has some metadata, but we need to decide if it was a success or failure.
 
 This module allows setting rules for evaluating the events.
 Number of those rules can be higher, so they can be loaded from separate YAML files.
@@ -17,7 +17,7 @@ Number of those rules can be higher, so they can be loaded from separate YAML fi
 ```yaml
 # if true, slo rules which are suitable will be exposed as prometheus metric (named 'slo_exporter_slo_event_producer_slo_rules_threshold'). See the further section for details.
 exposeRulesAsMetrics: false
-# Paths to files containing rules for evaluation of SLO event result and it's metadata.
+# Paths to files containing rules for evaluation of SLO event result and its metadata.
 rulesFiles:
   - <path>
 ```
@@ -48,7 +48,7 @@ failure_conditions:
 additional_metadata:
   <value>: <value>
 ```
-*Please note that if multiple types of matchers are used in a rule, all of them has to match the given event.*
+*Please note that if multiple types of matchers are used in a rule, all of them have to match the given event.*
 
 `metadata_matcher_condition`, `failure_condition`
 ```yaml
@@ -71,7 +71,7 @@ Supported operators:
 | `numberIsHigherThan`        | String parsable as float      | Converts the string to float if possible and checks if is higher than the value. | No |
 | `numberIsEqualOrHigherThan` | String parsable as float      | Converts the string to float if possible and checks if is equal or higher than the value. | No |
 | `numberIsEqualOrLessThan`   | String parsable as float      | Converts the string to float if possible and checks if is equal or less than the value. | No |
-| `durationIsHigherThan`      | Staring in Go duration format | Converts the string to duration if possible and compares it to the duration from value. | No |
+| `durationIsHigherThan`      | String in Go duration format | Converts the string to duration if possible and compares it to the duration from value. | No |
 
 ---
 

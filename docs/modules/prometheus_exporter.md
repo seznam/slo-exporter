@@ -17,13 +17,13 @@ From the highest level over whole slo domain to the lowest granularity of each e
 This way the alerting and usual visualization can use the high level metrics, but in case of issues
 it's possible to drill down right to the root cause.
 
-The `normalizer` module is intended to mitigate possible issues witch exploding of event type cardinality.
+The `normalizer` module is intended to mitigate possible issues with exploding of event type cardinality.
 But to make sure, if any unique event type slips through, to avoid the cardinality explosion,
- the module allows to set maximum limit of exposed event types. any other new will be replaces with configured placeholder.
+ the module allows to set maximum limit of exposed event types. any other new will be replaced with configured placeholder.
 
 `moduleConfig`
 ```yaml
-# Name of the resulting counter metric to be exposed representing counter of slo events by it's classification and result.
+# Name of the resulting counter metric to be exposed representing counter of slo events by its classification and result.
 metricName: "slo_events_total"
 # Limit of unique event keys, when exceeded, the event key in the label is replaced with placeholder.
 maximumUniqueEventKeys: 1000
