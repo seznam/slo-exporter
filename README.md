@@ -21,7 +21,7 @@ Few among others:
  - Issues with default values for the computation if no events happened.
  - Need to filter out some events based on high cardinality metadata which cannot be added to metrics.
 
- This lead us to decision that we need to process the events separately and in
+ This led us to decision that we need to process the events separately and in
  Prometheus do just the final computation and alerting.
 
  We describe our journey towards SLO based alerting more in detail in the two articles:
@@ -51,7 +51,7 @@ docker run -it seznam/slo-exporter:<version> --help
 
 
 #### Prebuilt binaries
-See the [the latest release page](https://github.com/seznam/slo-exporter/releases) for the prebuilt binaries.
+See [the latest release page](https://github.com/seznam/slo-exporter/releases) for the prebuilt binaries.
 
 
 ## Configuration and examples
@@ -60,7 +60,7 @@ Detailed configuration documentation you can find here [docs/configuration](docs
 To see some real use-cases and examples you can look at the [examples/](examples).
 
 ## Operating
-Some advices on operating the slo-exporter, debugging and profiling can be found here [docs/operating.md](docs/operating.md).
+Some advice on operating the slo-exporter, debugging and profiling can be found here [docs/operating.md](docs/operating.md).
 
 Please note that features marked as *Experimental* are not considered stable and may be removed or changed even in [minor or patch release](https://semver.org/).
 

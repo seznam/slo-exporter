@@ -28,9 +28,9 @@ groups:
 - name: slo-burn-rate-1h-alerts-low-traffic
   rules:
 
-  # This alert gets severity from current_severity_level_info which is critical during working hours, warning outsite of working hours
+  # This alert gets severity from current_severity_level_info which is critical during working hours, warning outside of working hours
   - alert: SloOneHourAlertLowTraffic
-    # There have been less then 5 failed requests in the last hour
+    # There have been less than 5 failed requests in the last hour
     expr: (
         (
           slo:burn_rate{slo_time_range="1h"}
@@ -99,15 +99,15 @@ groups:
   # the alert would fire on consuming 5% of 28-day error budget over the last six hours.
   #
   # There are two alerts' severities based on the traffic volume:
-  # - if traffic is "very low" (e.g. less then 10 failed requests) then it is not critical and TICKET is sufficient
-  # - otherwise the alert is critical and has to be solved imediatelly
+  # - if traffic is "very low" (e.g. less than 10 failed requests) then it is not critical and TICKET is sufficient
+  # - otherwise the alert is critical and has to be solved immediately
 
 - name: slo-burn-rate-6h-alerts-low-traffic
   rules:
 
-  # This alert gets severity from current_severity_level_info which is critical during working hours, warning outsite of working hours
+  # This alert gets severity from current_severity_level_info which is critical during working hours, warning outside of working hours
   - alert: SloSixHourAlertLowTraffic
-    # There have been less then 10 failed requests in the past 6 hours
+    # There have been less than 10 failed requests in the past 6 hours
     expr:
         (
             (
@@ -141,7 +141,7 @@ groups:
 - name: slo-burn-rate-6h-alerts-critical
   rules:
   - alert: SloSixHourAlert
-    # There have been more more the 10 failed requests in the past 6 hours
+    # There have been more than 10 failed requests in the past 6 hours
     expr:
       (
         slo:burn_rate{slo_time_range="6h"}

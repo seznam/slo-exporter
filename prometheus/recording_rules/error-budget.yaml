@@ -1,5 +1,5 @@
 groups:
-# Used for simple vizualizations in Grafana.
+# Used for simple visualizations in Grafana.
 - name: slo-error-budget
   interval: 1m
   rules:

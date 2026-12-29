@@ -30,5 +30,5 @@ Uses Prometheus histogram `prometheus_http_request_duration_seconds_bucket` whic
 It generates event for every request with the corresponding metadata and additional values from the `le` labels about
 upper and lower boundary of the bucket the event falls into using
 [the `prometheus_ingester` modules `histogram_increase` query type](/docs/modules/prometheus_ingester.md#type-histogram_increase).
-Then the lower boundary, holding the minimum duration the request took, is compared with the latency threshold to decide is request was success or fail.
+Then the lower boundary, holding the minimum duration the request took, is compared with the latency threshold to decide if request was success or fail.
 The latency has different thresholds for distinct SLO classes, so the rules are separate for each of them.

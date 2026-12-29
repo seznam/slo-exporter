@@ -290,7 +290,7 @@ func (i *PrometheusIngester) Run() {
 
 		<-i.shutdownChannel
 		queriesContextCancel()
-		i.logger.Info("received shutdown request, waiting for all current ongoing request to finish")
+		i.logger.Info("received shutdown request, waiting for all current ongoing requests to finish")
 		wg.Wait()
 		i.logger.Info("all done, finishing")
 	}()

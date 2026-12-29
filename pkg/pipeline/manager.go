@@ -161,7 +161,7 @@ func linkModules(previous, next Module) error {
 	if !isIngester(next) {
 		return fmt.Errorf("trying to link module %s to previous module but it is not an ingester", next)
 	}
-	// Check if event types of producer end ingester matches.
+	// Check if event types of producer and ingester match.
 	switch previousRaw := previous.(type) {
 	case RawEventProducerModule:
 		nextRaw, ok := next.(RawEventIngesterModule)
@@ -187,7 +187,7 @@ func (m *Manager) linkModuleWithPipelineEnd(nextModule Module) error {
 	// If it is first module to be in the pipeline, just check it's not an ingester and add it there.
 	if len(m.pipeline) == 0 {
 		if isIngester(nextModule) {
-			return fmt.Errorf("ingester module %s cannot be at the at the beginning of the pipeline", nextModule)
+			return fmt.Errorf("ingester module %s cannot be at the beginning of the pipeline", nextModule)
 		}
 		return nil
 	}

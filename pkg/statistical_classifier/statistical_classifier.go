@@ -65,12 +65,12 @@ func NewFromViper(viperConfig *viper.Viper, logger logrus.FieldLogger) (*Statist
 	var config classifierConfig
 	defaultWindowSize, err := time.ParseDuration("30m")
 	if err != nil {
-		return nil, fmt.Errorf("invalid default historyWindowSize vaule: %w", err)
+		return nil, fmt.Errorf("invalid default historyWindowSize value: %w", err)
 	}
 	viperConfig.SetDefault("historyWindowSize", defaultWindowSize)
 	defaultUpdateInterval, err := time.ParseDuration("1m")
 	if err != nil {
-		return nil, fmt.Errorf("invalid default historyWeightUpdateInterval vaule: %w", err)
+		return nil, fmt.Errorf("invalid default historyWeightUpdateInterval value: %w", err)
 	}
 	viperConfig.SetDefault("historyWeightUpdateInterval", defaultUpdateInterval)
 
